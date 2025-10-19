@@ -1,0 +1,210 @@
+/* CSS-koden till moment 3.2. Av Milton Willford */
+
+body { /*typsnittet och bakgrundsfärg*/
+    font-family: "Arial", "Tahoma", Verdana, sans-serif;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #250;
+    background-color: #494949;
+    margin: 0;
+}
+
+header { /* huvudmenyn och headern*/
+    background-image: url("bilder/bakgrundsbildmiun.png"); /* bakgrundsbild av universitetet*/
+    background-size: cover;
+    background-position: center;
+    padding: 10px 0;
+    text-align: center;
+    color: white;
+    position: relative; /* För att kunna placera element absolut om det behövs */
+}
+
+
+header img { /* logon */
+    display: block;
+    margin: 0 auto;
+}
+
+
+nav ul { /* navigationsmenyn */
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* så att länkarna visar olika färger som instruktionerna efterfrågar */
+a:link { color: #024385; }
+a:visited { color: #42da14; }
+a:hover { color: #c49808; }
+a:active { color: rgb(255, 0, 0); }
+
+/*design av startsidan och artiklarna */
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+
+main > div { /* har valt att göra artiklarna i ett grid */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+article {
+    background-color: #fafafa;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    transition: transform 0.2s; /*transition på 0.2 sekunder där artiklarna blir något större när man hovrar över dem, se nedan också*/
+}
+
+article:hover {
+    transform: scale(1.02);
+}
+
+article img {
+    display: block;
+    margin: 0 auto 10px auto;
+    border-radius: 5px;
+}
+
+table { /* design av tabeller */
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #000000;
+    padding: 10px;
+}
+
+th {
+    background-color: #7fecff;
+}
+
+form { /* design av formulär */
+    background-color: #bebebe;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #747474;
+}
+
+input, textarea { /*design av texten i formuläret*/
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="submit"] { /*design av "submit" knappen*/
+    background-color: #0055aa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+input[type="reset"] { /*design av en återställningsknapp*/
+    background-color: #ff0202;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* sidfoten med static position längst ner på sidan */
+footer {
+    position:static; /*valt static så den bara syns i botten av sidan*/
+    bottom: 0;
+    width: 100%;
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 4px;
+    font-size: 15px;
+}
+
+/*här finns designen av de två spalterna för fotoalbumen*/
+.two-column {
+    display: flex;
+    flex-wrap: wrap; /*gör layouten mer responsiv */
+    gap: 20px;
+    padding: 20px;
+}
+
+/*vänstra spalten (menyn med de 3 albumen*/
+.side-nav {
+    flex: 1 1 200px;
+    background-color: #f7f7f7;
+    border-right: 2px solid #ccc;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.side-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-nav a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: background-color 0.3s; /*transition vid hover också här, se nedan*/
+}
+
+.side-nav a:hover {
+    background-color: #ddd;
+}
+
+.side-nav a.active {
+    background-color: #ccc;
+    font-weight: bold;
+}
+
+/*högra spalten med bilderna*/
+.content {
+    flex: 3 1 600px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/*fotoalbumen*/
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gallery article {
+    flex: 1 1 300px;
+    background-color: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.gallery img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
